@@ -4,11 +4,11 @@
   "description": "Professional portfolio website",
   "main": "index.html",
   "scripts": {
-    "dev": "vercel dev",
+    "dev": "vite",
     "deploy": "vercel --prod",
     "start": "python3 -m http.server 8000",
     "serve": "npx http-server -p 8080 -o",
-    "test": "node -c public/js/main.js && echo '✅ Tests passed'"
+    "test": "node -c /Build_Projects/portfolio-v2/js/main.js && echo '✅ Tests passed'"
   },
   "author": "Your Name",
   "license": "MIT",
