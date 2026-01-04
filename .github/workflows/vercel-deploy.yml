@@ -39,16 +39,16 @@ jobs:
           test -f "index.html" && echo "✅ index.html" || exit 1
           
           # Check CSS
-          test -f "public/css/style.css" && echo "✅ style.css" || exit 1
+          test -f "./css/style.css" && echo "✅ style.css" || exit 1
           
           # Check JS
-          test -f "public/js/main.js" && echo "✅ main.js" || exit 1
+          test -f "./js/main.js" && echo "✅ main.js" || exit 1
           
           echo "✅ All files validated"
       
       - name: Check JavaScript Syntax
         run: |
-          node -c public/js/main.js
+          node -c ./js/main.js
           echo "✅ JavaScript syntax valid"
       
       - name: Validate JSON

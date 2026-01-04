@@ -33,12 +33,3 @@ jobs:
 
       - name: Build project
         run: npm run build
-
-      - name: Check bundle size
-        run: |
-          du -sh dist
-          if [ $(du -s dist | cut -f1) -gt 5000 ]; then
-            echo "Bundle size is large!"
-          else
-            echo "Bundle size is acceptable"
-          fi
