@@ -38,7 +38,7 @@ jobs:
       
       - name: Check JavaScript Syntax
         run: |
-          node -c public/js/main.js
+          node -c ./js/main.js
           echo "✅ JavaScript syntax is valid"
       
       - name: Check CSS Syntax
@@ -112,7 +112,7 @@ jobs:
           fi
           
           # Check JS
-          if [ -f "public/js/main.js" ]; then
+          if [ -f "./js/main.js" ]; then
             echo "✅ main.js found"
           else
             echo "❌ main.js missing"
