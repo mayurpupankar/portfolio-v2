@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional portfolio of [Your Name] - Full Stack Developer">
+    <title>[Your Name] - Professional Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #00ffff;
+            --secondary-color: #00ff88;
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --border-color: rgba(0, 255, 255, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: #aaaaaa;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 50px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.6);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            animation: photoGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes photoGlow {
+            0%, 100% { box-shadow: 0 0 40px rgba(0, 255, 255, 0.6); }
+            50% { box-shadow: 0 0 60px rgba(0, 255, 255, 0.9); }
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .name {
+            font-size: 3.5em;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 1.8em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .specialization {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .availability {
+            font-size: 1em;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .contact-quick {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            padding: 12px 24px;
+            background: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .contact-btn:hover {
+            background: var(--primary-color);
+            color: var(--dark-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .resume-btn {
+            background: var(--primary-color);
+            color: var(--dark-bg);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.8em;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), transparent);
+        }
+
+        /* Summary Section */
+        .summary-content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .summary-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .highlight-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .highlight-number {
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .highlight-label {
+            color: var(--text-secondary);
+        }
+
+        /* Expertise Section */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .expertise-category {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .expertise-category:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .category-title {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .skill-item-pro {
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-item-pro:last-child {
+            border-bottom: none;
+        }
+
+        .skill-item-pro strong {
+            color: var(--text-primary);
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .experience-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 12px;
+            font-size: 0.85em;
+            color: var(--primary-color);
+            margin-left: 10px;
+        }
+
+        .skill-item-pro p {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            margin-top: 5px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: -38px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .company-name {
+            font-size: 1.6em;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .job-title {
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .duration {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .achievements {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .achievements li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+        }
+
+        .achievements li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .tech-stack {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            gap: 40px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 255, 255, 0.3);
+        }
+
+        .project-image {
+            height: 250px;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(0, 255, 136, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+        }
+
+        .project-details {
+            padding: 30px;
+        }
+
+        .project-name {
+            font-size: 1.8em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .project-metrics {
+            display: flex;
+            gap: 30px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 1.8em;
+            color: var(--primary-color);
+        }
+
+        .metric span {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--primary-color);
+            border-radius: 15px;
+            margin: 5px;
+            font-size: 0.85em;
+        }
+
+        /* Education */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+        }
+
+        .education-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 20px;
+        }
+
+        .degree-icon {
+            font-size: 3em;
+        }
+
+        .degree-name {
+            font-size: 1.3em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .cert-item {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .cert-badge {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-color);
+            color: var(--dark-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 2% auto;
+            width: 90%;
+            max-width: 1000px;
+            height: 90vh;
+            background: var(--dark-bg);
+            border-radius: 15px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: rgba(0, 255, 255, 0.1);
+            border-bottom: 1px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-modal {
+            color: var(--primary-color);
+            font-size: 35px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 968px) {
+            .nav-menu { display: none; }
+            .name { font-size: 2.5em; }
+            .profile-section { flex-direction: column; }
+            .hero-text { text-align: center; }
+            .education-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">YourName</div>
+            <ul class="nav-menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="profile-section">
+                <div class="profile-photo">👤</div>
+                <div class="hero-text">
+                    <h1 class="name">Your Name</h1>
+                    <h2 class="title">Senior Full Stack Developer</h2>
+                    <p class="specialization">Cloud Architecture | Microservices | AI/ML Integration</p>
+                    <p class="availability">🟢 Available for opportunities</p>
+                </div>
+            </div>
+            
+            <div class="contact-quick">
+                <a href="mailto:your.email@example.com" class="contact-btn">✉️ Email</a>
+                <a href="tel:+1234567890" class="contact-btn">📱 Phone</a>
+                <a href="https://linkedin.com/in/yourprofile" class="contact-btn" target="_blank">💼 LinkedIn</a>
+                <a href="https://github.com/yourusername" class="contact-btn" target="_blank">💻 GitHub</a>
+                <button class="contact-btn resume-btn" onclick="alert('Resume will open here')">📄 View Resume</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Summary -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">Professional Summary</h2>
+            <div class="summary-content">
+                <p class="summary-text">
+                    Results-driven Senior Full Stack Developer with <strong>6+ years</strong> of experience architecting 
+                    and delivering enterprise-scale applications. Specialized in building high-performance microservices 
+                    architectures serving <strong>1M+ users</strong> with 99.9% uptime. Proven track record of leading 
+                    cross-functional teams and reducing infrastructure costs by <strong>40%</strong> through cloud optimization.
+                </p>
+                <div class="summary-highlights">
+                    <div class="highlight-item">
+                        <div class="highlight-number">6+</div>
+                        <div class="highlight-label">Years Experience</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-number">25+</div>
+                        <div class="highlight-label">Projects Delivered</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-number">1M+</div>
+                        <div class="highlight-label">Users Served</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-number">5</div>
+                        <div class="highlight-label">Certifications</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Expertise -->
+    <section class="section" id="expertise">
+        <div class="container">
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="expertise-grid">
+                <div class="expertise-category">
+                    <h3 class="category-title">⚡ Core Technologies</h3>
+                    <div class="skill-list">
+                        <div class="skill-item-pro">
+                            <strong>JavaScript / TypeScript <span class="experience-tag">6+ years</span></strong>
+                            <p>ES6+, Async/Await, Promises, Functional Programming</p>
+                        </div>
+                        <div class="skill-item-pro">
+                            <strong>React.js / Next.js <span class="experience-tag">5+ years</span></strong>
+                            <p>Hooks, Context API, Redux, SSR, Performance Optimization</p>
+                        </div>
+                        <div class="skill-item-pro">
+                            <strong>Node.js / Express <span class="experience-tag">5+ years</span></strong>
+                            <p>RESTful APIs, GraphQL, Microservices, WebSocket</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expertise-category">
+                    <h3 class="category-title">☁️ Cloud & Infrastructure</h3>
+                    <div class="skill-list">
+                        <div class="skill-item-pro">
+                            <strong>AWS <span class="experience-tag">4+ years</span></strong>
+                            <p>EC2, Lambda, S3, RDS, CloudFront, API Gateway</p>
+                        </div>
+                        <div class="skill-item-pro">
+                            <strong>Docker / Kubernetes <span class="experience-tag">3+ years</span></strong>
+                            <p>Containerization, Orchestration, Helm Charts</p>
+                        </div>
+                        <div class="skill-item-pro">
+                            <strong>CI/CD <span class="experience-tag">4+ years</span></strong>
+                            <p>Jenkins, GitHub Actions, GitLab CI, Automated Testing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expertise-category">
+                    <h3 class="category-title">💾 Databases</h3>
+                    <div class="skill-list">
+                        <div class="skill-item-pro">
+                            <strong>PostgreSQL / MySQL <span class="experience-tag">5+ years</span></strong>
+                            <p>Query Optimization, Indexing, Complex Joins</p>
+                        </div>
+                        <div class="skill-item-pro">
+                            <strong>MongoDB <span class="experience-tag">4+ years</span></strong>
+                            <p>Schema Design, Aggregation Pipeline, Replication</p>
+                        </div>
+                        <div class="skill-item-pro">
+                            <strong>Redis <span class="experience-tag">3+ years</span></strong>
+                            <p>Caching Strategies, Session Management, Pub/Sub</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Experience -->
+    <section class="section" id="experience">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="job-header">
+                            <div>
+                                <h3 class="company-name">Tech Innovations Inc.</h3>
+                                <h4 class="job-title">Senior Full Stack Developer</h4>
+                            </div>
+                            <span class="duration">Jan 2022 - Present</span>
+                        </div>
+                        <ul class="achievements">
+                            <li>Architected microservices platform serving <strong>1M+ active users</strong> with 99.9% uptime</li>
+                            <li>Reduced AWS costs by <strong>40% ($200K annually)</strong> through optimization</li>
+                            <li>Implemented CI/CD pipeline reducing deployment time from 2 hours to <strong>15 minutes</strong></li>
+                            <li>Mentored team of 5 junior developers with code reviews and training</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <strong>Tech:</strong> React, Node.js, TypeScript, AWS, PostgreSQL, Redis, Docker, Kubernetes
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="job-header">
+                            <div>
+                                <h3 class="company-name">Digital Solutions Lab</h3>
+                                <h4 class="job-title">Full Stack Developer</h4>
+                            </div>
+                            <span class="duration">Jun 2020 - Dec 2021</span>
+                        </div>
+                        <ul class="achievements">
+                            <li>Developed enterprise SaaS platform acquired by <strong>100+ B2B clients</strong></li>
+                            <li>Optimized database queries improving response time by <strong>60%</strong></li>
+                            <li>Built real-time analytics processing <strong>10M+ events daily</strong></li>
+                        </ul>
+                        <div class="tech-stack">
+                            <strong>Tech:</strong> React, Next.js, Node.js, MongoDB, Redis, AWS, Docker
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">🚀</div>
+                    <div class="project-details">
+                        <h3 class="project-name">Enterprise E-Commerce Platform</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                            Full-stack solution with real-time inventory, payment processing, and order tracking.
+                        </p>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <strong>1M+</strong>
+                                <span>Monthly Users</span>
+                            </div>
+                            <div class="metric">
+                                <strong>$5M+</strong>
+                                <span>Revenue Processed</span>
+                            </div>
+                            <div class="metric">
+                                <strong>99.99%</strong>
+                                <span>Uptime</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="tech-badge">React</span>
+                            <span class="tech-badge">Node.js</span>
+                            <span class="tech-badge">PostgreSQL</span>
+                            <span class="tech-badge">AWS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">💬</div>
+                    <div class="project-details">
+                        <h3 class="project-name">Real-Time Collaboration Platform</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                            WebSocket-based platform with video conferencing and document collaboration.
+                        </p>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <strong>100K+</strong>
+                                <span>Concurrent Users</span>
+                            </div>
+                            <div class="metric">
+                                <strong>500K+</strong>
+                                <span>Messages/Day</span>
+                            </div>
+                            <div class="metric">
+                                <strong>50ms</strong>
+                                <span>Avg Latency</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="tech-badge">React</span>
+                            <span class="tech-badge">WebSocket</span>
+                            <span class="tech-badge">MongoDB</span>
+                            <span class="tech-badge">Redis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education">
+        <div class="container">
+            <h2 class="section-title">Education & Certifications</h2>
+            <div class="education-grid">
+                <div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 30px; font-size: 1.8em;">Education</h3>
+                    <div class="education-card">
+                        <div class="degree-icon">🎓</div>
+                        <div>
+                            <h3 class="degree-name">Master of Science in Computer Science</h3>
+                            <p style="color: var(--text-primary); margin-bottom: 10px;">Stanford University</p>
+                            <p style="color: var(--text-secondary);">2017 - 2019 | GPA: 3.9/4.0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 30px; font-size: 1.8em;">Certifications</h3>
+                    <div class="cert-item">
+                        <div class="cert-badge">✓</div>
+                        <div>
+                            <h4 style="color: var(--secondary-color); margin-bottom: 5px;">AWS Certified Solutions Architect</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9em;">Amazon Web Services | 2023</p>
+                        </div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-badge">✓</div>
+                        <div>
+                            <h4 style="color: var(--secondary-color); margin-bottom: 5px;">Google Cloud Professional Developer</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9em;">Google Cloud | 2022</p>
+                        </div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-badge">✓</div>
+                        <div>
+                            <h4 style="color: var(--secondary-color); margin-bottom: 5px;">Certified Kubernetes Administrator</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9em;">CNCF | 2022</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Your Name. All rights reserved.</p>
+    </footer>
+
+    <div id="resumeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="color: var(--primary-color);">Resume Preview</h2>
+                <span class="close-modal" onclick="this.parentElement.parentElement.parentElement.style.display='none'">&times;</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

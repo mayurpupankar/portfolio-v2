@@ -1,0 +1,31 @@
+{
+  "name": "professional-portfolio-v2",
+  "version": "2.0.0",
+  "description": "Professional portfolio website deployed on Vercel",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'Static site - no build needed'",
+    "deploy": "vercel --prod",
+    "deploy-preview": "vercel",
+    "start": "python -m http.server 8000",
+    "start-node": "npx http-server -p 8000 -o"
+  },
+  "keywords": [
+    "portfolio",
+    "developer",
+    "vercel",
+    "professional",
+    "ats-optimized",
+    "recruiter-friendly"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/portfolio-v2-vercel.git"
+  },
+  "devDependencies": {
+    "vercel": "^33.0.0"
+  }
+}
