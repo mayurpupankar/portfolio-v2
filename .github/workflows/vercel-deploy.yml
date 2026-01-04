@@ -43,7 +43,7 @@ jobs:
       
       - name: Check CSS Syntax
         run: |
-          npx csslint public/css/style.css || echo "CSS check completed"
+          npx csslint ./css/style.css || echo "CSS check completed"
       
       - name: Check JSON Files
         run: |
@@ -104,7 +104,7 @@ jobs:
           fi
           
           # Check CSS
-          if [ -f "public/css/style.css" ]; then
+          if [ -f "./css/style.css" ]; then
             echo "✅ style.css found"
           else
             echo "❌ style.css missing"
@@ -130,11 +130,11 @@ jobs:
           echo "index.html: $HTML_SIZE bytes"
           
           # Check CSS size
-          CSS_SIZE=$(wc -c < public/css/style.css)
+          CSS_SIZE=$(wc -c < ./css/style.css)
           echo "style.css: $CSS_SIZE bytes"
           
           # Check JS size
-          JS_SIZE=$(wc -c < public/js/main.js)
+          JS_SIZE=$(wc -c < ./js/main.js)
           echo "main.js: $JS_SIZE bytes"
           
           # Warn if files are too large
