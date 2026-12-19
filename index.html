@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mayur Upankar - DevOps Engineer">
-    <title>[Mayur] - Portfolio</title>
+    <meta name="description" content="Mayur Upankar - DevOps Engineer in Pune, India. Kubernetes (AKS), Azure, GitLab CI/CD, Docker, Helm, Terraform, Python and Bash automation.">
+    <title>Mayur Upankar - DevOps Engineer Portfolio</title>
     <style>
         * {
             margin: 0;
@@ -598,6 +598,52 @@
             cursor: pointer;
         }
 
+
+        /* Added: project labels, links, cert links */
+        .project-label {
+            font-size: 1.2em;
+            color: var(--text-primary);
+            font-weight: 600;
+            margin: 25px 0 10px;
+        }
+
+        .project-label:first-of-type {
+            margin-top: 10px;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .project-links .contact-btn {
+            padding: 8px 18px;
+            font-size: 0.9em;
+        }
+
+        .cert-link {
+            display: inline-block;
+            margin-top: 6px;
+            color: var(--primary-color);
+            font-size: 0.85em;
+            text-decoration: none;
+        }
+
+        .cert-link:hover {
+            text-decoration: underline;
+        }
+
+        .summary-text + .summary-text {
+            margin-top: -20px;
+        }
+
+        .edu-detail {
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
         @media (max-width: 968px) {
             .nav-menu { display: none; }
             .name { font-size: 2.5em; }
@@ -626,21 +672,21 @@
     <section class="hero">
         <div class="hero-content">
             <div class="profile-section">
-                <div class="profile-photo">👤</div>
+                <!-- <div class="profile-photo">👤</div>-->
                 <div class="hero-text">
                     <h1 class="name">Mayur Upankar</h1>
                     <h2 class="title">DevOps Engineer</h2>
-                    <p class="specialization">Cloud Architecture | Microservices | AI/ML Integration</p>
+                    <p class="specialization">Kubernetes (AKS) | Azure | CI/CD Automation | Infrastructure as Code</p>
                     <p class="availability">🟢 Available for opportunities</p>
                 </div>
             </div>
             
             <div class="contact-quick">
-                <a href="mailto:mayurpupankar15@gmail.com" class="contact-btn">✉️ Email</a>
+                <!--<a href="mailto:mayurpupankar15@gmail.com" class="contact-btn">✉️ Email</a>-->
                 <!-- <a href="tel:+1234567890" class="contact-btn">📱 Phone</a> -->
-                <a href="https://linkedin.com/in/yourprofile" class="contact-btn" target="_blank">💼 LinkedIn</a>
+                <a href="https://www.linkedin.com/in/mayur-upankar-devops/" class="contact-btn" target="_blank">💼 LinkedIn</a>
                 <a href="https://github.com/mayurpupankar" class="contact-btn" target="_blank">💻 GitHub</a>
-                <button class="contact-btn resume-btn" onclick="alert('Resume will open here')">📄 View Resume</button>
+                <!--<button class="contact-btn resume-btn" onclick="alert('Resume will open here')">📄 View Resume</button>-->
             </div>
         </div>
     </section>
@@ -651,26 +697,29 @@
             <h2 class="section-title">Professional Summary</h2>
             <div class="summary-content">
                 <p class="summary-text">
-                    Results-driven Senior Full Stack Developer with <strong>6+ years</strong> of experience architecting 
-                    and delivering enterprise-scale applications. Specialized in building high-performance microservices 
-                    architectures serving <strong>1M+ users</strong> with 99.9% uptime. Proven track record of leading 
-                    cross-functional teams and reducing infrastructure costs by <strong>40%</strong> through cloud optimization.
+                    DevOps Engineer with <strong>3 years</strong> of hands-on experience at Tata Consultancy Services (TCS)
+                    delivering <strong>CI/CD pipelines</strong> and <strong>cloud infrastructure</strong> across production
+                    environments. Contributed to the <strong>Azure Kubernetes Service (AKS)</strong> cloud migration for a
+                    global insurance client and optimized <strong>GitLab CI/CD</strong> pipelines, reducing execution time
+                    through parallel job configuration. Skilled in Kubernetes, Docker, Helm, Terraform, Python and Bash,
+                    with <strong>Azure Administrator</strong>, <strong>GitHub Actions</strong> and
+                    <strong>HashiCorp Terraform Associate</strong> certifications.
                 </p>
                 <div class="summary-highlights">
                     <div class="highlight-item">
-                        <div class="highlight-number">6+</div>
+                        <div class="highlight-number">3</div>
                         <div class="highlight-label">Years Experience</div>
                     </div>
                     <div class="highlight-item">
-                        <div class="highlight-number">25+</div>
-                        <div class="highlight-label">Projects Delivered</div>
+                        <div class="highlight-number">2</div>
+                        <div class="highlight-label">Enterprise Client Projects</div>
                     </div>
                     <div class="highlight-item">
-                        <div class="highlight-number">1M+</div>
-                        <div class="highlight-label">Users Served</div>
+                        <div class="highlight-number">4</div>
+                        <div class="highlight-label">Environments Deployed (Dev, Test, Pre-Prod, Prod)</div>
                     </div>
                     <div class="highlight-item">
-                        <div class="highlight-number">5</div>
+                        <div class="highlight-number">3</div>
                         <div class="highlight-label">Certifications</div>
                     </div>
                 </div>
@@ -684,55 +733,93 @@
             <h2 class="section-title">Technical Expertise</h2>
             <div class="expertise-grid">
                 <div class="expertise-category">
-                    <h3 class="category-title">⚡ Core Technologies</h3>
+                    <h3 class="category-title">⚡ Containers &amp; Orchestration</h3>
                     <div class="skill-list">
                         <div class="skill-item-pro">
-                            <strong>JavaScript / TypeScript <span class="experience-tag">6+ years</span></strong>
-                            <p>ES6+, Async/Await, Promises, Functional Programming</p>
+                            <strong>Docker</strong>
+                            <p>Containerization and container deployment</p>
                         </div>
                         <div class="skill-item-pro">
-                            <strong>React.js / Next.js <span class="experience-tag">5+ years</span></strong>
-                            <p>Hooks, Context API, Redux, SSR, Performance Optimization</p>
+                            <strong>Kubernetes / AKS</strong>
+                            <p>Azure Kubernetes Service operations with kubectl, container restarts and service recovery</p>
                         </div>
                         <div class="skill-item-pro">
-                            <strong>Node.js / Express <span class="experience-tag">5+ years</span></strong>
-                            <p>RESTful APIs, GraphQL, Microservices, WebSocket</p>
+                            <strong>Helm</strong>
+                            <p>Helm charts for application deployment and configuration</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="expertise-category">
-                    <h3 class="category-title">☁️ Cloud & Infrastructure</h3>
+                    <h3 class="category-title">🔄 CI/CD &amp; Version Control</h3>
                     <div class="skill-list">
                         <div class="skill-item-pro">
-                            <strong>AWS <span class="experience-tag">4+ years</span></strong>
-                            <p>EC2, Lambda, S3, RDS, CloudFront, API Gateway</p>
+                            <strong>GitLab CI/CD</strong>
+                            <p>Pipeline configuration, parallel jobs, GitLab Runner troubleshooting</p>
                         </div>
                         <div class="skill-item-pro">
-                            <strong>Docker / Kubernetes <span class="experience-tag">3+ years</span></strong>
-                            <p>Containerization, Orchestration, Helm Charts</p>
+                            <strong>GitHub Actions / Jenkins</strong>
+                            <p>Multi-stage automated pipelines and deployment workflows</p>
                         </div>
                         <div class="skill-item-pro">
-                            <strong>CI/CD <span class="experience-tag">4+ years</span></strong>
-                            <p>Jenkins, GitHub Actions, GitLab CI, Automated Testing</p>
+                            <strong>Git</strong>
+                            <p>Repository management, Merge Requests and controlled promotion of changes</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="expertise-category">
-                    <h3 class="category-title">💾 Databases</h3>
+                    <h3 class="category-title">☁️ Cloud &amp; Infrastructure as Code</h3>
                     <div class="skill-list">
                         <div class="skill-item-pro">
-                            <strong>PostgreSQL / MySQL <span class="experience-tag">5+ years</span></strong>
-                            <p>Query Optimization, Indexing, Complex Joins</p>
+                            <strong>Microsoft Azure</strong>
+                            <p>Azure Administrator Associate certified; AKS migration experience; AWS (Foundation)</p>
                         </div>
                         <div class="skill-item-pro">
-                            <strong>MongoDB <span class="experience-tag">4+ years</span></strong>
-                            <p>Schema Design, Aggregation Pipeline, Replication</p>
+                            <strong>Terraform / Chef</strong>
+                            <p>HashiCorp Certified Terraform Associate; infrastructure as code and configuration management</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expertise-category">
+                    <h3 class="category-title">📊 Monitoring &amp; Logging</h3>
+                    <div class="skill-list">
+                        <div class="skill-item-pro">
+                            <strong>Kibana</strong>
+                            <p>Log analysis, runtime error investigation and root-cause identification</p>
                         </div>
                         <div class="skill-item-pro">
-                            <strong>Redis <span class="experience-tag">3+ years</span></strong>
-                            <p>Caching Strategies, Session Management, Pub/Sub</p>
+                            <strong>Prometheus / Grafana / CloudWatch</strong>
+                            <p>Metrics, dashboards and alerting</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expertise-category">
+                    <h3 class="category-title">🌐 Networking &amp; Load Balancing</h3>
+                    <div class="skill-list">
+                        <div class="skill-item-pro">
+                            <strong>Citrix NetScaler (ADC)</strong>
+                            <p>Load balancing, content switching, service groups and policy-based traffic routing, including maintenance pages</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expertise-category">
+                    <h3 class="category-title">🛠️ Scripting, Artifacts &amp; Tools</h3>
+                    <div class="skill-list">
+                        <div class="skill-item-pro">
+                            <strong>Python / Bash</strong>
+                            <p>Automation scripts for environment and artifact cleanup and operational tasks</p>
+                        </div>
+                        <div class="skill-item-pro">
+                            <strong>Artifacts &amp; Build Quality</strong>
+                            <p>JFrog Artifactory, Nexus, Maven, Ant, SonarQube</p>
+                        </div>
+                        <div class="skill-item-pro">
+                            <strong>Platforms &amp; Tools</strong>
+                            <p>Linux, Windows, MySQL, Jira, Confluence</p>
                         </div>
                     </div>
                 </div>
@@ -750,40 +837,38 @@
                     <div class="timeline-content">
                         <div class="job-header">
                             <div>
-                                <h3 class="company-name">Tech Innovations Inc.</h3>
-                                <h4 class="job-title">Senior Full Stack Developer</h4>
+                                <h3 class="company-name">Tata Consultancy Services (TCS)</h3>
+                                <h4 class="job-title">DevOps Engineer | Pune, India</h4>
                             </div>
-                            <span class="duration">Jan 2022 - Present</span>
+                            <span class="duration">Jan 2024 - Present</span>
                         </div>
-                        <ul class="achievements">
-                            <li>Architected microservices platform serving <strong>1M+ active users</strong> with 99.9% uptime</li>
-                            <li>Reduced AWS costs by <strong>40% ($200K annually)</strong> through optimization</li>
-                            <li>Implemented CI/CD pipeline reducing deployment time from 2 hours to <strong>15 minutes</strong></li>
-                            <li>Mentored team of 5 junior developers with code reviews and training</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <strong>Tech:</strong> React, Node.js, TypeScript, AWS, PostgreSQL, Redis, Docker, Kubernetes
-                        </div>
-                    </div>
-                </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="job-header">
-                            <div>
-                                <h3 class="company-name">Digital Solutions Lab</h3>
-                                <h4 class="job-title">Full Stack Developer</h4>
-                            </div>
-                            <span class="duration">Jun 2020 - Dec 2021</span>
-                        </div>
+                        <h4 class="project-label">Nissan Automobile - DevOps / CI-CD</h4>
                         <ul class="achievements">
-                            <li>Developed enterprise SaaS platform acquired by <strong>100+ B2B clients</strong></li>
-                            <li>Optimized database queries improving response time by <strong>60%</strong></li>
-                            <li>Built real-time analytics processing <strong>10M+ events daily</strong></li>
+                            <li>Maintained and optimized <strong>GitLab CI/CD</strong> pipelines, managing pipeline configurations, job execution, and deployment workflows across application environments</li>
+                            <li>Managed Git repositories and Merge Requests, supporting code integration workflows, reviews, and controlled promotion of changes through CI/CD pipelines</li>
+                            <li>Developed <strong>Bash and Python</strong> automation scripts for operational tasks, including environment and artifact cleanup, reducing repetitive manual effort</li>
+                            <li>Managed application artifacts using <strong>JFrog Artifactory</strong>, supporting artifact retrieval and integration with automated CI/CD workflows</li>
+                            <li>Executed and coordinated morning deployments, validating pipeline execution and ensuring applications were deployed successfully across target environments</li>
+                            <li>Optimized GitLab pipelines by configuring <strong>parallel job execution</strong> for multiple workloads, reducing overall pipeline execution time and improving deployment efficiency</li>
                         </ul>
                         <div class="tech-stack">
-                            <strong>Tech:</strong> React, Next.js, Node.js, MongoDB, Redis, AWS, Docker
+                            <strong>Tech:</strong> GitLab CI/CD, Git, Bash, Python, JFrog Artifactory
+                        </div>
+
+                        <h4 class="project-label">Tryg Insurance - DevOps / AKS</h4>
+                        <ul class="achievements">
+                            <li>Supported migration of external non-production applications to <strong>Azure Kubernetes Service (AKS)</strong>, using Docker, Helm charts, and kubectl for container deployment, configuration, and cluster operations</li>
+                            <li>Executed morning release deployments across <strong>Dev, Test, Pre-Prod, and Production</strong> environments, coordinating application releases and validating deployment health</li>
+                            <li>Managed <strong>NetScaler</strong> load-balancing and content-switching configurations, including service groups and environment-specific traffic-routing policies</li>
+                            <li>Resolved production infrastructure issues, including disk-space exhaustion and server cleanup, restoring application stability and availability</li>
+                            <li>Implemented client-requested maintenance pages by binding environment-specific policy rules in NetScaler, enabling controlled traffic management during planned maintenance</li>
+                            <li>Troubleshot application availability issues through container restarts, validating service recovery and application health within the AKS environment</li>
+                            <li>Investigated application issues using <strong>Kibana</strong> logs, analyzing runtime errors, and supported root-cause identification and incident resolution</li>
+                            <li>Diagnosed and resolved <strong>GitLab Runner</strong> issues impacting CI/CD job execution, restoring pipeline availability for application deployment workflows</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <strong>Tech:</strong> Azure, AKS, Docker, Helm, kubectl, Citrix NetScaler, Kibana, GitLab CI/CD
                         </div>
                     </div>
                 </div>
@@ -799,59 +884,88 @@
                 <div class="project-card">
                     <div class="project-image">🚀</div>
                     <div class="project-details">
-                        <h3 class="project-name">Enterprise E-Commerce Platform</h3>
+                        <h3 class="project-name">Multi-Stage CI/CD Pipeline for Static Site Deployment</h3>
                         <p style="color: var(--text-secondary); margin-bottom: 20px;">
-                            Full-stack solution with real-time inventory, payment processing, and order tracking.
+                            Designed and implemented a 3-stage automated deployment pipeline (Quality, Test, Deploy) using GitHub Actions with parallel job execution. Set up Vercel integration with environment-based deployments and automatic preview URLs for pull requests.
                         </p>
                         <div class="project-metrics">
                             <div class="metric">
-                                <strong>1M+</strong>
-                                <span>Monthly Users</span>
+                                <strong>3</strong>
+                                <span>Pipeline Stages</span>
                             </div>
                             <div class="metric">
-                                <strong>$5M+</strong>
-                                <span>Revenue Processed</span>
+                                <strong>60%</strong>
+                                <span>Reduction in QA Time</span>
                             </div>
                             <div class="metric">
-                                <strong>99.99%</strong>
-                                <span>Uptime</span>
+                                <strong>100%</strong>
+                                <span>Deployment Automation</span>
                             </div>
                         </div>
                         <div>
-                            <span class="tech-badge">React</span>
+                            <span class="tech-badge">GitHub Actions</span>
+                            <span class="tech-badge">Vercel</span>
                             <span class="tech-badge">Node.js</span>
-                            <span class="tech-badge">PostgreSQL</span>
-                            <span class="tech-badge">AWS</span>
+                            <span class="tech-badge">YAML</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://portfolio-v2-lake-seven.vercel.app/" class="contact-btn" target="_blank" rel="noopener">🌐 Live Demo</a>
+                            <a href="https://github.com/mayurpupankar/portfolio-v2" class="contact-btn" target="_blank" rel="noopener">💻 GitHub</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="project-card">
-                    <div class="project-image">💬</div>
+                    <div class="project-image">☸️</div>
                     <div class="project-details">
-                        <h3 class="project-name">Real-Time Collaboration Platform</h3>
+                        <h3 class="project-name">AKS Migration for a Global Insurance Client</h3>
                         <p style="color: var(--text-secondary); margin-bottom: 20px;">
-                            WebSocket-based platform with video conferencing and document collaboration.
+                            Supported migration of external non-production applications to Azure Kubernetes Service using Docker, Helm charts and kubectl, with release deployments across every environment and NetScaler traffic management.
                         </p>
                         <div class="project-metrics">
                             <div class="metric">
-                                <strong>100K+</strong>
-                                <span>Concurrent Users</span>
+                                <strong>4</strong>
+                                <span>Environments Deployed</span>
                             </div>
                             <div class="metric">
-                                <strong>500K+</strong>
-                                <span>Messages/Day</span>
-                            </div>
-                            <div class="metric">
-                                <strong>50ms</strong>
-                                <span>Avg Latency</span>
+                                <strong>AKS</strong>
+                                <span>Azure Kubernetes Service</span>
                             </div>
                         </div>
                         <div>
-                            <span class="tech-badge">React</span>
-                            <span class="tech-badge">WebSocket</span>
-                            <span class="tech-badge">MongoDB</span>
-                            <span class="tech-badge">Redis</span>
+                            <span class="tech-badge">Azure</span>
+                            <span class="tech-badge">AKS</span>
+                            <span class="tech-badge">Docker</span>
+                            <span class="tech-badge">Helm</span>
+                            <span class="tech-badge">kubectl</span>
+                            <span class="tech-badge">NetScaler</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">⚙️</div>
+                    <div class="project-details">
+                        <h3 class="project-name">GitLab CI/CD Pipeline Optimization</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                            Maintained and optimized GitLab CI/CD pipelines for an automobile client, configuring parallel job execution for multiple workloads to cut pipeline execution time, and automating cleanup tasks with Bash and Python.
+                        </p>
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <strong>Parallel</strong>
+                                <span>Job Execution</span>
+                            </div>
+                            <div class="metric">
+                                <strong>Bash + Python</strong>
+                                <span>Automation Scripts</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="tech-badge">GitLab CI/CD</span>
+                            <span class="tech-badge">JFrog Artifactory</span>
+                            <span class="tech-badge">Bash</span>
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">Git</span>
                         </div>
                     </div>
                 </div>
@@ -862,41 +976,45 @@
     <!-- Education -->
     <section class="section" id="education">
         <div class="container">
-            <h2 class="section-title">Education & Certifications</h2>
+            <h2 class="section-title">Education &amp; Certifications</h2>
             <div class="education-grid">
                 <div>
                     <h3 style="color: var(--primary-color); margin-bottom: 30px; font-size: 1.8em;">Education</h3>
                     <div class="education-card">
                         <div class="degree-icon">🎓</div>
                         <div>
-                            <h3 class="degree-name">Bachlor of Engineering in Information Technology</h3>
-                            <p style="color: var(--text-primary); margin-bottom: 10px;">Stanford University</p>
-                            <p style="color: var(--text-secondary);">2017 - 2019 | GPA: 3.9/4.0</p>
+                            <h3 class="degree-name">Bachelor of Technology in Information Technology</h3>
+                            <p style="color: var(--text-primary); margin-bottom: 10px;">Rajiv Gandhi College of Engineering &amp; Research, Hingna, Nagpur, India</p>
+                            <p style="color: var(--text-secondary);">2023</p>
                         </div>
                     </div>
+                    <p class="edu-detail">Languages: English, Hindi, Marathi</p>
                 </div>
-                
+
                 <div>
                     <h3 style="color: var(--primary-color); margin-bottom: 30px; font-size: 1.8em;">Certifications</h3>
                     <div class="cert-item">
                         <div class="cert-badge">✓</div>
                         <div>
-                            <h4 style="color: var(--secondary-color); margin-bottom: 5px;">GitHub Actions</h4>
-                            <p style="color: var(--text-secondary); font-size: 0.9em;">GitHub | 2026</p>
-                        </div>
-                    </div>
-                    <div class="cert-item">
-                        <div class="cert-badge">✓</div>
-                        <div>
                             <h4 style="color: var(--secondary-color); margin-bottom: 5px;">Microsoft Certified: Azure Administrator Associate</h4>
                             <p style="color: var(--text-secondary); font-size: 0.9em;">Microsoft | 2026</p>
+                            <a class="cert-link" href="https://learn.microsoft.com/api/credentials/share/en-us/MayurUpankar-5537/51CD3F2F9935E542?sharingId=EE1B938A723FC2E8" target="_blank" rel="noopener">Verify credential</a>
                         </div>
                     </div>
                     <div class="cert-item">
                         <div class="cert-badge">✓</div>
                         <div>
-                            <h4 style="color: var(--secondary-color); margin-bottom: 5px;">Terraform Associate</h4>
-                            <p style="color: var(--text-secondary); font-size: 0.9em;">Hashicorp Terraform | 2026</p>
+                            <h4 style="color: var(--secondary-color); margin-bottom: 5px;">GitHub Actions</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9em;">GitHub | 2026</p>
+                            <a class="cert-link" href="https://learn.microsoft.com/en-us/users/mayurupankar-5537/credentials/119d845e410c0534" target="_blank" rel="noopener">Verify credential</a>
+                        </div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-badge">✓</div>
+                        <div>
+                            <h4 style="color: var(--secondary-color); margin-bottom: 5px;">HashiCorp Certified: Terraform Associate</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9em;">HashiCorp | 2026</p>
+                            <a class="cert-link" href="https://www.credly.com/badges/bd8a1649-d4fe-4cb2-a099-e5307b89e94b" target="_blank" rel="noopener">Verify credential</a>
                         </div>
                     </div>
                 </div>
@@ -904,9 +1022,9 @@
         </div>
     </section>
 
-    <footer>
+    <!-- <footer>
         <p>© 2024 Mayur. All rights reserved.</p>
-    </footer>
+    </footer> -->
 
     <div id="resumeModal" class="modal">
         <div class="modal-content">
